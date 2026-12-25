@@ -5,19 +5,24 @@ const post = (url, body, token) => fetch(url, { method: 'POST', body: JSON.strin
   headers: { 'content-type': 'application/json', ...(token && { authorization: `Bearer ${token}` }) } });
 
 function App() {
-  const [token, setToken] = useState('');
+  const [token, setToken] = useState(sessionStorage.getItem('token') ?? '');
+  const [mode, setMode] = useState('login');
   const [log, setLog] = useState([]);
   const [cart, setCart] = useState(null);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  async function start(e) { // temporary profile form until signup and login are built
+  async function start(e) {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
-    const data = await (await post('/api/eval/token', { ...f, allergens: f.allergens.split(',') })).json();
-    data.token ? setToken(data.token) : setError(data.error);
+    if (mode === 'signup') f.allergens = f.allergens.split(',');
+    const data = await (await post(`/api/auth/${mode}`, f)).json();
+    if (!data.token) return setError(data.error);
+    sessionStorage.setItem('token', data.token);
+    setToken(data.token);
   }
+  const logout = () => { sessionStorage.clear(); location.reload(); };
   async function send(e) {
     e.preventDefault();
     if (!text.trim() || busy) return;
@@ -41,12 +46,21 @@ function App() {
   }
 
   if (!token) return (
-    <form onSubmit={start}>
+    <form onSubmit={start} key={mode}>
       <h1>Twiggy Genie</h1>
-      <select name="diet">{['veg', 'jain', 'eggetarian', 'nonveg'].map((d) => <option key={d}>{d}</option>)}</select>
-      <input name="city" defaultValue="Bengaluru" />
-      <input name="allergens" placeholder="allergies, e.g. peanut, dairy" />
-      <button>Start</button>
+      <p><input name="email" type="email" placeholder="email" required /></p>
+      <p><input name="password" type="password" placeholder="password (8+ characters)" minLength="8" required /></p>
+      {mode === 'signup' && <>
+        <p><input name="address" placeholder="delivery address" minLength="5" required /></p>
+        <p><input name="city" defaultValue="Bengaluru" required /></p>
+        <p><select name="diet">{['veg', 'jain', 'eggetarian', 'nonveg'].map((d) => <option key={d}>{d}</option>)}</select></p>
+        <p><input name="allergens" placeholder="allergies, e.g. peanut, dairy" /></p>
+        <p><input name="budget" type="number" min="1" defaultValue="500" /></p>
+      </>}
+      <button>{mode === 'signup' ? 'Sign up' : 'Log in'}</button>
+      <button type="button" onClick={() => { setMode(mode === 'signup' ? 'login' : 'signup'); setError(''); }}>
+        {mode === 'signup' ? 'I have an account' : 'Create an account'}
+      </button>
       <p>{error}</p>
     </form>
   );
@@ -62,6 +76,8 @@ function App() {
         </form>
       </section>
       <aside>
+        <button onClick={logout}>Log out</button>
+        <button onClick={() => navigator.clipboard.writeText(token)}>Copy MCP token</button>
         <h3>Cart</h3>
         {cart?.items.length ? <>
           {cart.items.map((i) => <p key={i.dish_id}>{i.quantity} × {i.name} (₹{i.price})</p>)}

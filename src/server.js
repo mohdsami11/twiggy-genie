@@ -7,6 +7,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import * as R from './rules.js';
 import { chat } from './agent.js';
+import { authRoutes } from './auth.js';
 
 const STAGES = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED'];
 export const User = mongoose.model('User', new mongoose.Schema(
@@ -96,6 +97,7 @@ export const app = express();
 app.use(express.json());
 app.use(express.static(fileURLToPath(new URL('../client/dist', import.meta.url))));
 app.post('/api/chat', chat);
+app.use('/api/auth', authRoutes(User));
 const hash = (t) => crypto.createHash('sha256').update(t).digest('hex');
 const Profile = z.object({ diet, allergens: z.array(str).default([]), city: str, budget: num.positive().default(500) });
 
