@@ -79,3 +79,7 @@ These checks are lenient, so 25/25 is not a measure of overall accuracy:
 - Chat history and the login limit are held in memory and reset on restart.
 - No profile editing after signup, and no live tracking pushed into the chat.
 - An external MCP client cannot prove that a human said yes. See `ARCHITECTURE.md`.
+
+## Bonus: voice ordering
+
+In Chrome, press Speak, check the text and press Send. Tick "Read replies aloud" to hear answers.
