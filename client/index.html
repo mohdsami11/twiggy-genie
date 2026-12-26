@@ -1,3 +1,33 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Twiggy Genie</title>
-<style>body{font-family:system-ui;margin:0 auto;max-width:900px;padding:16px}main{display:flex;gap:16px;flex-wrap:wrap}section{flex:2;min-width:280px}aside{flex:1;min-width:220px;border:1px solid #ddd;border-radius:8px;padding:12px}p{white-space:pre-wrap}.user{font-weight:600}details{color:#666;font-size:13px}pre{overflow-x:auto}input,select,button{padding:8px;margin:2px}</style>
-<div id="root"></div><script type="module" src="/src/main.jsx"></script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;margin:0;background:#faf7f4;color:#222}
+#root{max-width:960px;margin:0 auto;padding:16px}
+#root>form{max-width:380px;margin:5vh auto;background:#fff;padding:28px;border-radius:16px;box-shadow:0 8px 30px #0001}
+#root>form input,#root>form select{width:100%}
+h1{color:#e8590c;margin-top:0;text-align:center}
+h1::before{content:"🍲 "}
+input,select,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #ddd}
+button{background:#e8590c;border-color:#e8590c;color:#fff;cursor:pointer;margin:2px}
+button:disabled{opacity:.5;cursor:default}
+main{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+section{flex:2;min-width:280px;display:flex;flex-direction:column}
+section p{white-space:pre-wrap;margin:6px 0;padding:10px 14px;border-radius:14px;max-width:85%;align-self:flex-start;background:#fff;box-shadow:0 1px 4px #0001}
+section p.user{align-self:flex-end;background:#e8590c;color:#fff}
+section p.error{background:#fff0f0;color:#b00020}
+details{color:#777;font-size:13px;margin:4px 0}
+pre{overflow:auto;max-height:200px;background:#f1ece7;padding:8px;border-radius:8px}
+section form{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 0;background:#faf7f4}
+section form input:not([type=checkbox]){flex:1;min-width:200px}
+label{font-size:14px;width:100%}
+aside{flex:1;min-width:240px;position:sticky;top:16px;background:#fff;padding:16px;border-radius:16px;box-shadow:0 8px 30px #0001}
+aside h3{border-bottom:2px solid #e8590c;padding-bottom:6px}
+aside button{font-size:13px;padding:6px 10px}
+</style>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</html>
