@@ -15,7 +15,7 @@ async function gemini(contents, functionDeclarations, onText, onUsage) {
   let res, usage;
   for (let attempt = 0; ; attempt++) { // retry when Gemini is busy or rate limited
   res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
-    method: 'POST',
+    method: 'POST', signal: AbortSignal.timeout(60000),
     headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, tools: [{ functionDeclarations }] }),
   });
@@ -87,7 +87,7 @@ export async function chat(req, res) {
     throw new Error('too many tool calls; please rephrase');
   } catch (error) {
     if (start !== undefined) session.history.length = start; // drop the half-finished turn
-    send({ type: 'error', text: error.message });
+    console.error(error); send({ type: 'error', text: error.message });
   } finally {
     if (start !== undefined) session.busy = false;
     await client.close();
