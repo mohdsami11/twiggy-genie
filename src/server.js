@@ -122,5 +122,5 @@ app.all('/mcp', (req, res) => res.status(405).end());
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await mongoose.connect(process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/twiggy');
-  app.listen(process.env.PORT ?? 8000, () => console.log('Twiggy MCP ready at /mcp'));
+  const listener = app.listen(process.env.PORT ?? 8000, () => console.log('Twiggy MCP ready at /mcp')); listener.keepAliveTimeout = listener.headersTimeout = 120000;
 }
